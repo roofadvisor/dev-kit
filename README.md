@@ -31,9 +31,9 @@ uninstall/reinstall steps.
 | Piece | Count | What it does |
 |---|---|---|
 | Design skills | 17 | a11y-audit, apply-aesthetic, brandkit, design-code, design-component, design-qa, design-review, design-tokens, figma-integration, governance, image-to-code, migrate-design-system, performance, prototype, redesign, token-build, ux-writing |
-| Development skills | 15 | contract-first, decision-record, framework-upgrade, new-integration, new-module, notion-sync, org-profile, project-audit, project-init, promote-rule, repo-builder, retro, ship-it, work-intake, write-spec |
+| Development skills | 16 | contract-first, decide, decision-record, framework-upgrade, new-integration, new-module, notion-sync, org-profile, project-audit, project-init, promote-rule, repo-builder, retro, ship-it, work-intake, write-spec |
 | Commands | 2 | `/gate` (run the objective design gates, all-or-nothing) · `/critique` (adversarial design review — after gates, never instead) |
-| Agents | 5 | `design-critic` (taste verdicts) · `verify-runner`, `schema-reviewer`, `integration-auditor`, `contract-drift-checker` (audit agents, selected by which rules modules a project holds) |
+| Agents | 6 | `design-critic` (taste verdicts) · `option-prototyper` (one candidate per decision, for `decide`) · `verify-runner`, `schema-reviewer`, `integration-auditor`, `contract-drift-checker` (audit agents, selected by which rules modules a project holds) |
 | Rules modules | 25 | composable `.claude/rules/*.md`; 4 always-on (`core`, `guards`, `response-format`, `silent-degradation`), 21 selected by the `/project-init` interview |
 | Hooks | 4 events | `SessionStart`, `PreToolUse`, `PostToolUse`, `Stop` (5 scripts: guard, Rule 0, verify record, session telemetry, done-check) — harness-only; the SessionStart banner is a rules index and the enforcement note, never a second copy of CLAUDE.md |
 | Verify marker | 1 script | `scripts/dev-kit-verify-mark.sh -- <verify>`: a project's verify writes done-check's marker itself on exit 0, so a run in a terminal tab counts; `.claude/verify.json` declares the full and a fast verify |

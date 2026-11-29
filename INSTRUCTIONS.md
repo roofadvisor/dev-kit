@@ -4,7 +4,7 @@ The complete map of what this plugin installs, what each piece runs and reads, a
 where every item came from.
 
 **Two lineages, one plugin:** `dev-kit` 2.0.0 merges `f4d-kit` (interview-driven
-scaffolding, composable rules modules, safety hooks, audit agents — 15 skills, all
+scaffolding, composable rules modules, safety hooks, audit agents — 16 skills, all
 in-house) with `design-kit` (DTCG tokens, component specs, WCAG verification gates —
 17 skills, vendored from plugin87/ux-ui-agent-skills). Every skill declares its
 steps, files, and exact commands; there is no hidden behavior. Design capability is
@@ -26,7 +26,7 @@ the development lifecycle, with a design bundle layered on top when it builds UI
 |---|---|
 | 0 · Intake | `work-intake` |
 | 1 · Spec | `write-spec` |
-| 2 · Decide | `decision-record` |
+| 2 · Decide | `decision-record` · `decide` (any stage: settles a question without stopping for a person) |
 | 3 · Build | `new-module` · `new-integration` · `contract-first` |
 | 4 · Review | audit agents — `verify-runner` always; `schema-reviewer` / `integration-auditor` / `contract-drift-checker` when their module is held |
 | 5 · Ship | `ship-it` |
@@ -67,6 +67,7 @@ removes elsewhere.
 | Skill | Job | Runs / reads |
 |---|---|---|
 | contract-first | Cross-repo contract change: spec → generate → pin → implement | `openapi-typescript` / `datamodel-code-generator` codegen; hands off to `contract-drift-checker` |
+| decide | Settle a decision without a human call — prototype each candidate on Sonnet, review, pick, record | `option-prototyper` agent, one per candidate, each in a worktree; appends `docs/decisions/builder-decisions.md` |
 | decision-record | Write an ADR — the choice, the alternatives that lost, why | `templates/process/ADR.template.md` → `docs/decisions/NNN-<slug>.md` |
 | framework-upgrade | Move a project from an older dev-kit version to current; diff, classify, apply | `scripts/upgrade.py --plugin "$CLAUDE_PLUGIN_ROOT"` |
 | new-integration | Scaffold an isolated external-source adapter — fixtures, retry, rate limits | writes adapter/client/mapper/fixtures; updates the canonical-record table |
