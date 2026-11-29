@@ -13,8 +13,8 @@ answers on a lower but capable model, review the prototypes, and make the decisi
 - **New agent `option-prototyper`** (`model: sonnet`). Builds one candidate to the smallest
   depth that shows it working or failing; never merges, pushes, deploys, spends or messages.
 - **Hard gates stay with the owner:** spend, production, secrets, deletion and anything
-  irreversible, messages to real customers, reversing an owner ruling, breaking a project
-  rule. Those are still prototyped, then asked once with a recommendation.
+  irreversible, weakening auth or permissions, rewriting live data, messages to real
+  customers, reversing an owner ruling, breaking a project rule. Those are still prototyped, then asked once with a recommendation.
 - **`core` rule gains a Decisions section**, so every scaffolded project's instructions point
   at the skill. Existing projects pick it up through `framework-upgrade`.
 

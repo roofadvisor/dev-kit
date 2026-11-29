@@ -109,13 +109,14 @@ refined, spacious, enterprise) are retired as separate skills and now inlined in
 | token-build | Tokens → platform artifacts | build_tokens.mjs · `kit/workflows/token-build.md` | [↗](https://github.com/plugin87/ux-ui-agent-skills/tree/main/.claude/skills/token-build) |
 | ux-writing | UI copy and voice | `kit/content/voice-tone.md` · `kit/accessibility/i18n-rtl.md` | [↗](https://github.com/plugin87/ux-ui-agent-skills/tree/main/.claude/skills/ux-writing) |
 
-## Commands (2) + agents (5)
+## Commands (2) + agents (6)
 
 | Item | What it does | Source |
 |---|---|---|
 | `/gate` | accuracy_report.mjs — every objective design gate, all-or-nothing | [↗](https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/commands/gate.md) |
 | `/critique` | Renders the work, dispatches `design-critic` to argue rejection — after gates, never instead | [↗](https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/commands/critique.md) |
 | design-critic | Adversarial senior critic — taste verdicts the gates cannot give; selected whenever any `design-*` module is held | [↗](https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/agents/design-critic.md) |
+| option-prototyper | Builds one candidate answer for `decide` in its own worktree, on Sonnet; reports evidence, never merges or reaches outside — spawned by the skill, not selected by module | in-house |
 | verify-runner | Runs the project verify command, returns only the failures — selected unconditionally | in-house |
 | schema-reviewer | Reviews migrations and schema changes — selected when `database` is held | in-house |
 | integration-auditor | Audits external-source adapters (retry, timeout, rate-limit, fixtures) — selected when `data-integration` is held | in-house |

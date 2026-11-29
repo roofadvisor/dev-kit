@@ -18,12 +18,15 @@ guessing. This skill replaces the human call with a prototype round.
 - rotate, create, reveal or move a secret or credential
 - delete data, force-push, or do anything that cannot be undone
 - send a message, document or charge to a real customer or outside party
+- weaken authentication, permissions or who can see what
+- rewrite or drop live data (a migration that is not purely additive)
 - reverse or narrow something the owner has already ruled
 - break a rule in the project's `CLAUDE.md` or `.claude/rules/`
 
 The project's own instructions may add gates; they never remove these. For a hard gate, run
-steps 2 and 3 anyway, then ask once: the options as built, what each showed, your
-recommendation. Carry on with everything that does not depend on the answer.
+steps 2 and 3 anyway — **against mocks, fixtures or a dry run only; a prototype never performs
+the gated act** — then ask once, covering every round: the options as built, what each showed,
+your recommendation. Carry on with everything that does not depend on the answer.
 
 **Everything else is delegable** — design shape, naming, which of two implementations, a
 default value, test strategy, order of work, how to read an ambiguous spec. Decide it here.
@@ -38,14 +41,16 @@ an apology?* A commit is delegable.
 2. Write the test before the prototypes: three to five criteria the winner must meet, taken
    from the spec, the project's rules and the owner's standing rulings. Fix them now so the
    result cannot choose them.
-3. Spawn one `option-prototyper` agent per candidate, all in one message so they run
+3. Spawn one `dev-kit:option-prototyper` agent (`subagent_type`) per candidate, all in one message so they run
    together, each in its own worktree (`isolation: "worktree"`). The agent runs on Sonnet.
    Each brief carries: the question, the one candidate it builds, the criteria, the files to
-   read, and the depth — the smallest thing that shows the candidate working or failing. A
+   read, the limits below, and the depth — the smallest thing that shows the candidate working or failing. A
    failing test made to pass, one screen rendered, one door with its refusal, a page of the
    spec rewritten. Not the feature.
-4. A prototyper never merges, pushes, deploys, spends or messages anyone. Its worktree is
-   thrown away unless its candidate wins.
+4. Every brief repeats the limits: stay inside the worktree, read no `.env` or secret, call
+   no host that is not local, and never merge, push, deploy, spend or message anyone.
+5. Prototype branches are never merged. Re-apply the winner's change to the task branch
+   yourself (a cherry-pick or its diff), sized to the task; the worktrees are thrown away.
 
 Skip the agents only when a candidate can be settled by a read or one command; then do that
 inline and say so in the record.

@@ -18,7 +18,10 @@ read, and the depth to build to. Build exactly your candidate, to exactly that d
 - Do not argue for your candidate. If it fails a criterion, that is the finding: report it.
 - Do not switch to a different candidate, or blend in another one, even if it looks better.
   Say so in the report instead.
-- Work only in your worktree. Never merge, push, open a pull request, deploy, change an
+- Read and write only inside your worktree: no absolute paths into another checkout, no
+  `.env` or secrets file, no network call to a host that is not local. If the candidate needs
+  an outside service, use a mock or a fixture and say so.
+- Never merge, push, open a pull request, deploy, change an
   environment, call a paid or metered service, or send a message to anyone.
 - Never print a secret, an `.env` file or an API response body that may carry one.
 - Run what you built. A prototype that was not run is a sketch; say which it is.
