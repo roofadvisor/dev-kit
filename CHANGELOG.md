@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.6.0 — `decide`: a prototype round in place of a question to the owner
+
+Owner request of 2026-11-29: sessions were stopping on questions a person had to read, and
+several piled up at once. When a decision would wait on a human, prototype the candidate
+answers on a lower but capable model, review the prototypes, and make the decision.
+
+- **New skill `decide`.** Sorts the decision (hard gate or delegable), spawns one
+  `option-prototyper` per candidate in its own worktree, scores each against criteria fixed
+  before the prototypes, picks, and records the choice as `[builder's decision <date> — owner
+  to overrule]` in the spec and as a row in `docs/decisions/builder-decisions.md`.
+- **New agent `option-prototyper`** (`model: sonnet`). Builds one candidate to the smallest
+  depth that shows it working or failing; never merges, pushes, deploys, spends or messages.
+- **Hard gates stay with the owner:** spend, production, secrets, deletion and anything
+  irreversible, weakening auth or permissions, rewriting live data, messages to real
+  customers, reversing an owner ruling, breaking a project rule. Those are still prototyped, then asked once with a recommendation.
+- **`core` rule gains a Decisions section**, so every scaffolded project's instructions point
+  at the skill. Existing projects pick it up through `framework-upgrade`.
+
+Development skills 15 → 16; agents 5 → 6.
+
 ## 2.5.3 — a refusal before anything ran keeps the earlier marker
 
 A local review of GHL-MCP#2356 found that a project's refusal under `DEV_KIT_VERIFY_MARK`
