@@ -28,6 +28,11 @@ gh pr create --fill
 - If a fix requires touching more than three files, say so and confirm before proceeding.
 - Never delete a test to make a build pass.
 
+## Decisions
+- Before stopping to ask a person to choose, run the `decide` skill: prototype the candidate answers on a cheaper model, review them, pick one, record it as `[builder's decision <date> — owner to overrule]`, and carry on.
+- The owner still decides anything that spends money, touches production, handles a secret, deletes or cannot be undone, reaches a real customer, or reverses an owner ruling. Bring those with the prototypes and a recommendation, and keep working on what does not depend on the answer.
+- `decide` settles which answer to take, never how far a task reaches: the three-file rule under Scope is unchanged.
+
 ## Secrets
 - Read config from environment only. Never inline a credential, never echo one, never write one to a fixture.
 - `.env.example` is committed with keys and empty values. `.env` never is.
